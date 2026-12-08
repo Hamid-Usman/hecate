@@ -27,7 +27,7 @@ Developers' apps talk to the engine directly, using the address the dashboard sh
 
 | Route | What it does |
 |---|---|
-| `/login`, `/register` | Sign in or create an account (email and password) |
+| `/login`, `/register` | Sign in or create an account with email/password or Google |
 | `/projects` | Projects of the selected account; create a project |
 | `/projects/[id]` | Overview: today's numbers, 30-day traffic, setup checklist, recent activity |
 | `/projects/[id]/connect` | **Connect your app**: engine address and status, and the code for your server and app, filled in with the project's values |
@@ -57,6 +57,10 @@ npm run dev                     # http://localhost:3001
 |---|---|
 | `API_URL` | Where `hecates-backend` runs (default `http://localhost:3000`). Used on the server only. |
 | `ENGINE_URL` | The public address of the Hecate engine that developers' apps sync with (default `http://localhost:8080`). Shown in the Connect guide and snippets, and health-checked from the dashboard. It must be an engine that reads its projects from the same backend. |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | OAuth client credentials from Google Cloud Console. Keep the secret server-side. |
+| `APP_URL` | Public origin of this dashboard (local default `http://localhost:3001`); used to build Google’s callback URL. |
+| `API_JWT_SECRET` | Same secret as the backend’s `API_JWT_SECRET`; signs short-lived dashboard tokens after Google verifies the user. |
+| `API_JWT_TTL_SECONDS` | Dashboard token lifetime in seconds (default `3600`; keep aligned with backend `ACCESS_TOKEN_TTL_SECONDS`). |
 
 For a quick look with Docker, `docker compose up` in `hecates-backend` starts the backend and its
 database (add `--profile engine` to start an engine as well).
@@ -72,9 +76,18 @@ npm run lint
 
 ## How sign-in works
 
-Signing in calls the backend's `/v1/auth/login` from a Server Action, which stores the returned
-token in an **httpOnly cookie**. JavaScript in the browser never sees it. Every call to the backend
-is made on the server with that token.
+Email/password sign-in calls the backend's `/v1/auth/login` from a Server Action. Google sign-in
+uses an authorization-code flow with state, nonce, and PKCE; the server verifies Google's ID token
+and signs a short-lived dashboard JWT accepted by the backend. Both flows store that token in the
+same **httpOnly cookie**, so JavaScript in the browser never sees it. Every call to the backend is
+made on the server with that token.
+
+To enable Google sign-in, create a Google OAuth web client and add
+`http://localhost:3001/api/auth/google/callback` as an authorized redirect URI. Set the client ID
+and secret in `.env.local`, set `APP_URL` to the dashboard's origin, and copy the backend's exact
+`API_JWT_SECRET` value into the frontend environment. In production, use the HTTPS dashboard URL
+for `APP_URL` and register `https://YOUR-DASHBOARD/api/auth/google/callback` with Google as well.
+The first successful API request provisions the Google user and their personal Hecate account.
 
 `proxy.ts` (Next.js 16's replacement for middleware) redirects signed-out visitors to `/login`,
 signed-in visitors away from it, and swaps the token for a fresh one shortly before it expires. If
