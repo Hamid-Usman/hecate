@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { login, register } from "@/lib/actions";
 import { ApiError, unwrap } from "@/lib/errors";
-import { Button } from "@/components/ui/button";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/form";
 import { Callout } from "@/components/ui/primitives";
 
@@ -102,6 +102,15 @@ export function AuthForm({ mode, notice }: { mode: Mode; notice?: string }) {
           {c.submit}
         </Button>
       </form>
+
+      <div className="my-5 flex items-center gap-3 text-xs text-slate">
+        <span className="h-px flex-1 bg-ink/10" />
+        <span>or</span>
+        <span className="h-px flex-1 bg-ink/10" />
+      </div>
+      <ButtonLink href="/api/auth/google" variant="secondary" className="w-full">
+        Continue with Google
+      </ButtonLink>
 
       <p className="mt-6 text-sm text-slate">
         {c.alt[0]}{" "}
