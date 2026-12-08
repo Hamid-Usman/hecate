@@ -23,7 +23,7 @@ export const policies: { value: ConflictPolicy; label: string; summary: string; 
     value: "application",
     label: "Application decides",
     summary: "Hecate reports the conflict and your app resolves it.",
-    example: "Merge two edited paragraphs, or ask the user which to keep. Needs a resolver in your app's SDK code.",
+    example: "WIP",
   },
 ];
 

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { login, register } from "@/lib/actions";
@@ -9,6 +10,7 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/form";
 import { Callout } from "@/components/ui/primitives";
 
+import { Icon, type IconName } from "@/components/ui/icons";
 type Mode = "login" | "register";
 
 const copy = {
@@ -109,6 +111,7 @@ export function AuthForm({ mode, notice }: { mode: Mode; notice?: string }) {
         <span className="h-px flex-1 bg-ink/10" />
       </div>
       <ButtonLink href="/api/auth/google" variant="secondary" className="w-full">
+        <Image src="/google.svg" alt="" width={16} height={16} className="mr-2 h-4 w-4" />
         Continue with Google
       </ButtonLink>
 
