@@ -13,7 +13,7 @@ const nav = [
   { href: "#architecture", label: "Architecture" },
   { href: "#guarantees", label: "Guarantees" },
   { href: "#roadmap", label: "Roadmap" },
-  // { href: "/devlog", label: "Devlog" },
+  { href: "https://www.npmjs.com/package/hecates-engine", label: "NPM Package" },
 ];
 
 const stackRow = ["SQLite", "PostgreSQL", "Go", "TypeScript", "Expo", "WebSockets", "pgx", "Docker"];
