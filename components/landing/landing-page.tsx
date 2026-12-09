@@ -13,7 +13,7 @@ const nav = [
   { href: "#architecture", label: "Architecture" },
   { href: "#guarantees", label: "Guarantees" },
   { href: "#roadmap", label: "Roadmap" },
-  { href: "/devlog", label: "Devlog" },
+  // { href: "/devlog", label: "Devlog" },
 ];
 
 const stackRow = ["SQLite", "PostgreSQL", "Go", "TypeScript", "Expo", "WebSockets", "pgx", "Docker"];
@@ -89,23 +89,19 @@ const faqs = [
   },
   {
     q: "Is delivery exactly once?",
-    a: "No. Independent databases cannot share one atomic commit. Hecate uses at-least-once delivery and idempotent application, and it checkpoints a write only after that write has succeeded.",
+    a: "No. Independent databases cant share one atomic commit. Hecate uses at-least-once delivery and idempotent application, and it checkpoints a write only after that write has succeeded.",
   },
   {
     q: "What happens when two devices edit the same row?",
     a: "The runtime detects the conflict instead of overwriting it quietly. Initial policies are server wins, client wins, last-write-wins (with the clock limits documented), and an application-defined callback.",
   },
-  {
-    q: "When does PostgreSQL-to-PostgreSQL replication arrive?",
-    a: "After the Local Sync prototype. It uses logical replication and pgoutput, keeps commit order, and starts as one-way replication. Bidirectional sync is later.",
-  },
+  // {
+  //   q: "When does PostgreSQL-to-PostgreSQL replication arrive?",
+  //   a: "After the Local Sync prototype. It uses logical replication and pgoutput, keeps commit order, and starts as one-way replication. Bidirectional sync is later.",
+  // },
   {
     q: "How do clients receive only their own data?",
     a: "Subscriptions are selective. Distribution checks user, tenant, and record-level rules before a change is queued for a device.",
-  },
-  {
-    q: "What do we not need on day one?",
-    a: "IndexedDB, extra database adapters, Protocol Buffers, Kubernetes, and a hosted cloud. JSON, Docker, and a Linux VPS are enough for the MVP.",
   },
 ];
 
@@ -253,7 +249,7 @@ export function LandingPage() {
               retries, checkpoints, and conflict handling live in the platform — not in every app you ship.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="#capabilities" className="rounded-full bg-rust px-5 py-3 text-sm text-paper transition duration-300 ease-out hover:bg-bark">
+              <Link href="/(auth)/login" className="rounded-full bg-rust px-5 py-3 text-sm text-paper transition duration-300 ease-out hover:bg-bark">
                 Start building
               </Link>
               <Link href="#architecture" className="rounded-full border border-ink bg-paper/70 px-5 py-3 text-sm transition duration-300 ease-out hover:bg-ink hover:text-paper">

@@ -1,7 +1,7 @@
 "use client";
 
 import type { SVGProps } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 
 export type IconProps = SVGProps<SVGSVGElement> & {
   animated?: boolean;
@@ -18,77 +18,68 @@ export function Mark({
 }) {
   const reduce = useReducedMotion();
   const shouldAnimate = animated && !reduce;
+  const syncVariants: Variants = {
+    initial: { pathLength: 1 },
+    hover: { pathLength: [0, 1], transition: { duration: 0.45, ease: "easeOut" } },
+    animate: {
+      pathLength: [0.3, 1, 0.3],
+      transition: { duration: 3.6, repeat: Infinity, ease: "easeInOut" },
+    },
+  };
+  const returnVariants: Variants = {
+    initial: { pathLength: 1 },
+    hover: { pathLength: [0, 1], transition: { duration: 0.45, delay: 0.15, ease: "easeOut" } },
+    animate: {
+      pathLength: [0.3, 1, 0.3],
+      transition: { duration: 3.6, delay: 0.25, repeat: Infinity, ease: "easeInOut" },
+    },
+  };
 
   return (
     <motion.svg
-      viewBox="0 0 32 32"
+      viewBox="0 0 64 64"
       className={className}
       aria-hidden
       whileHover={interactive && !reduce ? "hover" : undefined}
       initial="initial"
       animate={shouldAnimate ? "animate" : "initial"}
     >
-      <circle cx="16" cy="16" r="15" fill="#a14c32" />
-      {/* Outer subtle orbiting dashed stroke */}
-      <circle
-        cx="16"
-        cy="16"
-        r="14"
-        fill="none"
-        stroke="#f4f3f0"
-        strokeWidth="0.8"
-        strokeDasharray="3 4"
-        className={shouldAnimate ? "stroke-flow-sync" : undefined}
-        opacity={0.4}
-      />
-      {/* Central trunk */}
+      <rect width="64" height="64" rx="17" fill="#1c1b1c" />
       <motion.path
-        d="M16 7.5v17"
+        d="M18 25c3.5-6.4 8.5-9.5 14-9.5S42.5 18.6 46 25"
         fill="none"
-        stroke="#f4f3f0"
-        strokeWidth="1.7"
+        stroke="#a14c32"
+        strokeWidth="4"
         strokeLinecap="round"
-        variants={{
-          initial: { pathLength: 1 },
-          hover: { pathLength: [0, 1], transition: { duration: 0.45, ease: "easeOut" } },
-          animate: {
-            pathLength: [0.2, 1, 0.2],
-            transition: { duration: 3.6, repeat: Infinity, ease: "easeInOut" },
-          },
-        }}
+        variants={syncVariants}
       />
-      {/* Left branch */}
       <motion.path
-        d="M16 16.2 7.8 23.2"
+        d="m39.5 23.5 6.5 2 2-6.5"
         fill="none"
-        stroke="#f4f3f0"
-        strokeWidth="1.7"
+        stroke="#a14c32"
+        strokeWidth="4"
         strokeLinecap="round"
-        variants={{
-          initial: { pathLength: 1 },
-          hover: { pathLength: [0, 1], transition: { duration: 0.35, delay: 0.12, ease: "easeOut" } },
-          animate: {
-            pathLength: [0.2, 1, 0.2],
-            transition: { duration: 3.6, repeat: Infinity, ease: "easeInOut", delay: 0.3 },
-          },
-        }}
+        strokeLinejoin="round"
+        variants={syncVariants}
       />
-      {/* Right branch */}
       <motion.path
-        d="M16 16.2l8.2 7"
+        d="M46 39c-3.5 6.4-8.5 9.5-14 9.5S21.5 45.4 18 39"
         fill="none"
         stroke="#f4f3f0"
-        strokeWidth="1.7"
+        strokeWidth="4"
         strokeLinecap="round"
-        variants={{
-          initial: { pathLength: 1 },
-          hover: { pathLength: [0, 1], transition: { duration: 0.35, delay: 0.22, ease: "easeOut" } },
-          animate: {
-            pathLength: [0.2, 1, 0.2],
-            transition: { duration: 3.6, repeat: Infinity, ease: "easeInOut", delay: 0.6 },
-          },
-        }}
+        variants={returnVariants}
       />
+      <motion.path
+        d="m24.5 40.5-6.5-2-2 6.5"
+        fill="none"
+        stroke="#f4f3f0"
+        strokeWidth="4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        variants={returnVariants}
+      />
+      <circle cx="32" cy="32" r="4" fill="#f4f3f0" />
     </motion.svg>
   );
 }
