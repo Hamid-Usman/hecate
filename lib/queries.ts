@@ -156,6 +156,16 @@ export function useDeleteProject(id: string) {
   });
 }
 
+export function useClearProjectData(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async () => (await http.post<{ cleared: number }>(`${projectPath(id)}/data/clear`)).data,
+    onSuccess: () => {
+      void auditChanged(qc, id);
+    },
+  });
+}
+
 /** The full key is in the result, and only there. */
 export function useCreateApiKey(projectId: string) {
   const qc = useQueryClient();

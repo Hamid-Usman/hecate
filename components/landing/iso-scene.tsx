@@ -35,15 +35,15 @@ type Conduit = {
 };
 
 const blocks: Block[] = [
-  { id: "check", cx: 292, cy: 148, w: 58, h: 30, d: 20, top: "#f7f6f3", left: "#d9d7d2", right: "#eceae5", icon: "check", float: 5.2 },
-  { id: "conflict", cx: 468, cy: 124, w: 52, h: 27, d: 18, top: "#f3e4dc", left: "#c9a090", right: "#e7cfc4", icon: "conflict", float: 4.4 },
-  { id: "sub", cx: 648, cy: 168, w: 58, h: 30, d: 20, top: "#f7f6f3", left: "#d9d7d2", right: "#eceae5", icon: "sub", float: 6 },
-  { id: "log", cx: 168, cy: 262, w: 64, h: 33, d: 22, top: "#f7f6f3", left: "#d4d2cd", right: "#eceae5", icon: "log", float: 4.8 },
-  { id: "core", cx: 418, cy: 286, w: 82, h: 42, d: 30, top: "#1c1b1c", left: "#3a3838", right: "#2a2929", icon: "core", float: 5.6 },
-  { id: "socket", cx: 692, cy: 304, w: 54, h: 28, d: 18, top: "#f7f6f3", left: "#d9d7d2", right: "#eceae5", icon: "socket", float: 4.2 },
-  { id: "sqlite", cx: 246, cy: 408, w: 72, h: 37, d: 26, top: "#f7f6f3", left: "#cfcbc4", right: "#e8e6e1", icon: "sqlite", float: 5 },
+  { id: "check", cx: 292, cy: 148, w: 58, h: 30, d: 20, top: "#20262d", left: "#11151a", right: "#293039", icon: "check", float: 5.2 },
+  { id: "conflict", cx: 468, cy: 124, w: 52, h: 27, d: 18, top: "#1e2a33", left: "#2a4556", right: "#1a3444", icon: "conflict", float: 4.4 },
+  { id: "sub", cx: 648, cy: 168, w: 58, h: 30, d: 20, top: "#20262d", left: "#11151a", right: "#293039", icon: "sub", float: 6 },
+  { id: "log", cx: 168, cy: 262, w: 64, h: 33, d: 22, top: "#20262d", left: "#14191f", right: "#293039", icon: "log", float: 4.8 },
+  { id: "core", cx: 418, cy: 286, w: 82, h: 42, d: 30, top: "#090b0d", left: "#171c22", right: "#0f1317", icon: "core", float: 5.6 },
+  { id: "socket", cx: 692, cy: 304, w: 54, h: 28, d: 18, top: "#20262d", left: "#11151a", right: "#293039", icon: "socket", float: 4.2 },
+  { id: "sqlite", cx: 246, cy: 408, w: 72, h: 37, d: 26, top: "#20262d", left: "#14191f", right: "#293039", icon: "sqlite", float: 5 },
   { id: "pg", cx: 572, cy: 418, w: 74, h: 38, d: 26, top: "#a14c32", left: "#7a3824", right: "#c46a4c", icon: "pg", float: 5.8 },
-  { id: "sdk", cx: 392, cy: 528, w: 62, h: 32, d: 22, top: "#f7f6f3", left: "#d9d7d2", right: "#eceae5", icon: "sdk", float: 4.6 },
+  { id: "sdk", cx: 392, cy: 528, w: 62, h: 32, d: 22, top: "#20262d", left: "#11151a", right: "#293039", icon: "sdk", float: 4.6 },
 ];
 
 const callouts: Callout[] = [
@@ -71,7 +71,7 @@ function pts(pairs: Array<[number, number]>) {
 }
 
 function Icon({ type, light }: { type: Block["icon"]; light?: boolean }) {
-  const stroke = light ? "#f4f3f0" : "#1c1b1c";
+  const stroke = light ? "#eef2f5" : "#11151a";
   const accent = light ? "#e7b5a2" : "#a14c32";
   if (type === "core") {
     return (
@@ -150,7 +150,7 @@ export function IsoScene() {
     <svg viewBox="0 0 860 620" className="h-auto w-full overflow-visible" role="img" aria-label="Isometric map of the Hecate synchronization stack">
       <defs>
         <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
-          <feDropShadow dx="0" dy="10" stdDeviation="6" floodColor="#1c1b1c" floodOpacity="0.08" />
+          <feDropShadow dx="0" dy="10" stdDeviation="6" floodColor="#090b0d" floodOpacity="0.18" />
         </filter>
       </defs>
 
@@ -164,7 +164,7 @@ export function IsoScene() {
               <path
                 d={conduit.d}
                 fill="none"
-                stroke="#1c1b1c"
+                stroke="#11151a"
                 strokeWidth="1.2"
                 strokeOpacity="0.14"
                 strokeDasharray="3 4"
@@ -173,7 +173,7 @@ export function IsoScene() {
               <path
                 d={conduit.d}
                 fill="none"
-                stroke={conduit.highlight ? "#a14c32" : "#515159"}
+                stroke={conduit.highlight ? "#a14c32" : "#a8b1bb"}
                 strokeWidth="1.5"
                 strokeLinecap="round"
                 className={isReverse ? "dash-flow-reverse" : "dash-flow-fast"}
@@ -237,7 +237,7 @@ export function IsoScene() {
               y1={groundY}
               x2={cx}
               y2={cy + h + d}
-              stroke="#1c1b1c"
+              stroke="#11151a"
               strokeOpacity="0.12"
               strokeDasharray="2 3"
             />
@@ -247,9 +247,9 @@ export function IsoScene() {
               animate={reduce ? undefined : { y: [0, -7, 0] }}
               transition={{ duration: block.float, repeat: Infinity, ease: "easeInOut" }}
             >
-              <polygon points={left} fill={block.left} stroke="#1c1b1c" strokeWidth="1.15" strokeLinejoin="round" />
-              <polygon points={right} fill={block.right} stroke="#1c1b1c" strokeWidth="1.15" strokeLinejoin="round" />
-              <polygon points={top} fill={block.top} stroke="#1c1b1c" strokeWidth="1.15" strokeLinejoin="round" />
+              <polygon points={left} fill={block.left} stroke="#11151a" strokeWidth="1.15" strokeLinejoin="round" />
+              <polygon points={right} fill={block.right} stroke="#11151a" strokeWidth="1.15" strokeLinejoin="round" />
+              <polygon points={top} fill={block.top} stroke="#11151a" strokeWidth="1.15" strokeLinejoin="round" />
               <g transform={`translate(${cx} ${cy - 2})`}>
                 <Icon type={block.icon} light={block.icon === "core" || block.icon === "pg"} />
               </g>
@@ -269,7 +269,7 @@ export function IsoScene() {
             <path
               d={pathD}
               fill="none"
-              stroke="#515159"
+              stroke="#a8b1bb"
               strokeWidth="1"
               strokeDasharray="4 6"
               className="dash-flow"
@@ -300,15 +300,15 @@ export function IsoScene() {
             )}
             {/* Callout badge */}
             <g transform={`translate(${labelX} ${call.y})`}>
-              <rect width="148" height="46" rx="23" fill="#f4f3f0" stroke="#1c1b1c" strokeWidth="1" />
-              <circle cx="20" cy="23" r="10" fill="#1c1b1c" />
-              <text x="20" y="26.5" textAnchor="middle" fill="#f4f3f0" fontSize="8" fontFamily="var(--font-geist-sans), sans-serif">
+              <rect width="148" height="46" rx="23" fill="#eef2f5" stroke="#11151a" strokeWidth="1" />
+              <circle cx="20" cy="23" r="10" fill="#11151a" />
+              <text x="20" y="26.5" textAnchor="middle" fill="#eef2f5" fontSize="8" fontFamily="var(--font-inter), sans-serif">
                 {call.n}
               </text>
-              <text x="36" y="20" fill="#1c1b1c" fontSize="11" fontFamily="var(--font-geist-sans), sans-serif" fontWeight="600">
+              <text x="36" y="20" fill="#11151a" fontSize="11" fontFamily="var(--font-inter), sans-serif" fontWeight="600">
                 {call.title}
               </text>
-              <text x="36" y="34" fill="#515159" fontSize="9.5" fontFamily="var(--font-geist-sans), sans-serif">
+              <text x="36" y="34" fill="#a8b1bb" fontSize="9.5" fontFamily="var(--font-inter), sans-serif">
                 {call.detail}
               </text>
             </g>

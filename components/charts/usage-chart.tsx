@@ -69,7 +69,7 @@ export function UsageChart({ data, limit }: { data: UsageDay[]; limit?: number }
       <svg viewBox={`0 0 ${W} ${H}`} className="mt-4 h-auto w-full" role="img" aria-label={`${label.label} per day, last ${days.length} days`} onMouseLeave={() => setHover(null)}>
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} stroke="#1c1b1c" strokeOpacity={t === 0 ? 0.25 : 0.08} strokeDasharray={t === 0 ? undefined : "3 5"} />
+            <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} stroke="#eef2f5" strokeOpacity={t === 0 ? 0.25 : 0.08} strokeDasharray={t === 0 ? undefined : "3 5"} />
             <text x={PAD.left - 8} y={y(t) + 4} textAnchor="end" className="fill-slate font-mono text-[10px]">
               {formatCompact(t)}
             </text>
@@ -77,7 +77,7 @@ export function UsageChart({ data, limit }: { data: UsageDay[]; limit?: number }
         ))}
         {cap > 0 ? (
           <g>
-            <line x1={PAD.left} x2={W - PAD.right} y1={y(cap)} y2={y(cap)} stroke="#9b2c2c" strokeWidth={1.2} strokeDasharray="6 4" />
+            <line x1={PAD.left} x2={W - PAD.right} y1={y(cap)} y2={y(cap)} stroke="#e46d74" strokeWidth={1.2} strokeDasharray="6 4" />
             <text x={W - PAD.right} y={y(cap) - 5} textAnchor="end" className="fill-bad font-mono text-[10px]">
               daily limit {formatCompact(cap)}
             </text>

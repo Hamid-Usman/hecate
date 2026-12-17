@@ -33,7 +33,7 @@ export function ProjectTabs() {
                 aria-current={active ? "page" : undefined}
                 className={`relative flex h-11 items-center gap-2 px-3.5 text-sm transition-colors ${active ? "text-ink" : "text-slate hover:text-ink"}`}
               >
-                <Icon name={t.icon} className={active ? "text-rust" : ""} />
+                <Icon name={t.icon} className={active ? "text-rust-light" : ""} />
                 {t.label}
                 {active ? <span className="absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-rust" /> : null}
               </Link>

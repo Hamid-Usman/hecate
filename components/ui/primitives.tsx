@@ -3,7 +3,7 @@ import { Icon, type IconName } from "./icons";
 
 export function Card({ children, className = "", tone = "paper" }: { children: ReactNode; className?: string; tone?: "paper" | "danger" }) {
   return (
-    <div className={`rounded-3xl border bg-paper/80 ${tone === "danger" ? "border-bad/30" : "border-ink/10"} ${className}`}>{children}</div>
+    <div className={`rounded-xl border bg-paper/80 ${tone === "danger" ? "border-bad/30" : "border-ink/10"} ${className}`}>{children}</div>
   );
 }
 
@@ -39,7 +39,7 @@ export function PageHeader({ eyebrow, title, description, action, badge }: { eye
   return (
     <header className="flex flex-wrap items-end justify-between gap-4 pb-2">
       <div className="min-w-0">
-        {eyebrow ? <p className="font-mono text-[11px] tracking-wide text-rust uppercase">{eyebrow}</p> : null}
+        {eyebrow ? <p className="font-mono text-[11px] tracking-wide text-rust-light uppercase">{eyebrow}</p> : null}
         <div className="mt-1 flex flex-wrap items-center gap-3">
           <h1 className="font-serif text-4xl tracking-tight sm:text-[2.6rem]">{title}</h1>
           {badge}
@@ -57,7 +57,7 @@ const tones: Record<Tone, string> = {
   ok: "border-ok/30 bg-ok/10 text-ok",
   warn: "border-warn/30 bg-warn/10 text-warn",
   bad: "border-bad/30 bg-bad/10 text-bad",
-  rust: "border-rust/30 bg-rust/10 text-rust",
+  rust: "border-rust/30 bg-rust/10 text-rust-light",
 };
 
 export function Badge({ children, tone = "neutral", dot }: { children: ReactNode; tone?: Tone; dot?: boolean }) {
@@ -101,7 +101,7 @@ export function StatTile({ label, value, hint, icon }: { label: string; value: R
 export function EmptyState({ icon, title, body, action }: { icon: IconName; title: string; body: ReactNode; action?: ReactNode }) {
   return (
     <div className="flex flex-col items-center rounded-3xl border border-dashed border-ink/20 px-6 py-14 text-center">
-      <span className="flex h-12 w-12 items-center justify-center rounded-full border border-ink/12 bg-paper text-rust">
+      <span className="flex h-12 w-12 items-center justify-center rounded-full border border-ink/12 bg-paper text-rust-light">
         <Icon name={icon} className="h-5 w-5" />
       </span>
       <h3 className="mt-5 font-serif text-2xl">{title}</h3>

@@ -174,7 +174,7 @@ function AccountSwitcher({ accounts, onNavigate }: { accounts: Account[]; onNavi
   return (
     <details ref={ref} className="group relative">
       {/* <summary className="flex h-14 cursor-pointer list-none items-center gap-3 rounded-2xl border border-ink/12 bg-paper px-3 transition hover:border-ink/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust [&::-webkit-details-marker]:hidden">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-rust/10 font-mono text-[12px] text-rust">{initials(current.name)}</span>
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-rust/10 font-mono text-[12px] text-rust-light">{initials(current.name)}</span>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[13px] font-medium">{current.name}</span>
           <span className="block text-xs text-slate capitalize">{current.plan} plan</span>

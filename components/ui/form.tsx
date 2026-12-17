@@ -3,7 +3,7 @@
 import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
 
 const control =
-  "w-full rounded-xl border border-ink/15 bg-paper px-3.5 text-sm text-ink placeholder:text-slate/60 transition-colors duration-200 hover:border-ink/40 focus:border-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-rust/30 disabled:cursor-not-allowed disabled:bg-mist disabled:text-slate aria-[invalid=true]:border-bad";
+  "w-full rounded-md border border-ink/15 bg-paper px-3.5 text-sm text-ink placeholder:text-slate/60 transition-colors duration-200 hover:border-ink/40 focus:border-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-rust/30 disabled:cursor-not-allowed disabled:bg-mist disabled:text-slate aria-[invalid=true]:border-bad";
 
 /** A labelled form control with hint and error text, wired up for screen readers. */
 export function Field({
@@ -102,7 +102,7 @@ export function OptionCards<T extends string>({
             <input type="radio" name={name} value={o.value} checked={selected} disabled={disabled} onChange={() => onChange(o.value)} className="sr-only" />
             <span className="flex items-center justify-between gap-2 text-sm font-medium">
               {o.title}
-              <span className={`h-4 w-4 rounded-full border ${selected ? "border-rust bg-rust shadow-[inset_0_0_0_3px_#1c1b1c]" : "border-ink/30"}`} />
+              <span className={`h-4 w-4 rounded-full border ${selected ? "border-rust bg-rust shadow-[inset_0_0_0_3px_#11151a]" : "border-ink/30"}`} />
             </span>
             <span className={`text-[13px] leading-snug ${selected ? "text-mist/80" : "text-slate"}`}>{o.body}</span>
             {o.footnote ? <span className={`mt-1 text-xs leading-snug ${selected ? "text-mist/60" : "text-slate/80"}`}>{o.footnote}</span> : null}

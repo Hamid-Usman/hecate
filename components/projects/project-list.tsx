@@ -99,14 +99,14 @@ export function ProjectList({ projects, accountId, role }: { projects: Project[]
             <li key={p.id}>
               <Link
                 href={`/projects/${p.id}`}
-                className="group block h-full rounded-3xl border border-ink/10 bg-paper/80 p-5 transition duration-300 ease-out hover:border-ink hover:bg-ink hover:text-paper hover:shadow-2xl hover:shadow-ink/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust"
+                className="group block h-full rounded-xl border border-ink/10 bg-paper/80 p-5 transition duration-300 ease-out hover:border-ink hover:bg-ink hover:text-paper hover:shadow-2xl hover:shadow-ink/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <h2 className="truncate font-serif text-2xl tracking-tight">{p.name}</h2>
                     <p className="mt-0.5 truncate font-mono text-[12px] text-slate transition-colors group-hover:text-mist/70">{p.id}</p>
                   </div>
-                  <Icon name="chevron" className="mt-1.5 text-slate transition group-hover:translate-x-0.5 group-hover:text-rust" />
+                  <Icon name="chevron" className="mt-1.5 text-slate transition group-hover:translate-x-0.5 group-hover:text-rust-light" />
                 </div>
                 <div className="mt-5 flex flex-wrap items-center gap-2">
                   <StatusBadge status={p.status} />

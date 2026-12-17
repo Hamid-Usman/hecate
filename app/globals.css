@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f4f3f0;
-  --foreground: #1c1b1c;
-  --paper: #f4f3f0;
-  --ink: #1c1b1c;
-  --mist: #edeeef;
-  --line: #bcbcc3;
-  --slate: #515159;
+  --background: #090b0d;
+  --foreground: #eef2f5;
+  --paper: #11151a;
+  --ink: #eef2f5;
+  --mist: #1b2026;
+  --line: #444d57;
+  --slate: #a8b1bb;
   --rust: #a14c32;
+  --rust-light: #d98a65;
   --bark: #502a11;
-  --ok: #3f6b4f;
-  --warn: #8f6412;
-  --bad: #9b2c2c;
+  --ok: #58c68c;
+  --warn: #e6b85c;
+  --bad: #e46d74;
 }
 
 @theme inline {
@@ -27,13 +28,15 @@
   --color-line: var(--line);
   --color-slate: var(--slate);
   --color-rust: var(--rust);
+  --color-rust-light: var(--rust-light);
   --color-bark: var(--bark);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument), ui-serif, georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
 }
 
@@ -44,23 +47,23 @@ body {
 }
 
 ::selection {
-  background: #a14c32;
-  color: #f4f3f0;
+  background: var(--rust);
+  color: var(--paper);
 }
 
 .blueprint {
-  background-color: #f4f3f0;
+  background-color: var(--paper);
   background-image:
-    linear-gradient(to right, rgba(28, 27, 28, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(28, 27, 28, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(232, 229, 223, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(232, 229, 223, 0.045) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
 .blueprint-dark {
-  background-color: #1c1b1c;
+  background-color: var(--background);
   background-image:
-    linear-gradient(to right, rgba(237, 238, 239, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(237, 238, 239, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(232, 229, 223, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(232, 229, 223, 0.055) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 

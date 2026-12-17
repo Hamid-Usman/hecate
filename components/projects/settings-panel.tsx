@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { useDeleteProject, usePatchProject } from "@/lib/queries";
+import { useClearProjectData, useDeleteProject, usePatchProject } from "@/lib/queries";
 import { limitFields, policies, policyLabel } from "@/lib/meta";
 import type { ConflictPolicy, Limits, ProjectDetail } from "@/lib/types";
 import { Button } from "@/components/ui/button";
@@ -182,8 +182,9 @@ function LimitsSection({ projectId, initial, readOnly }: { projectId: string; in
 function DangerZone({ project, readOnly }: { project: ProjectDetail; readOnly: boolean }) {
   const router = useRouter();
   const { toast } = useToast();
-  const [confirm, setConfirm] = useState<"pause" | "delete" | null>(null);
+  const [confirm, setConfirm] = useState<"pause" | "clear" | "delete" | null>(null);
   const patch = usePatchProject(project.id);
+  const clear = useClearProjectData(project.id);
   const remove = useDeleteProject(project.id);
   const busy = patch.isPending;
   const suspended = project.status === "suspended";
@@ -221,6 +222,17 @@ function DangerZone({ project, readOnly }: { project: ProjectDetail; readOnly: b
         </div>
         <div className="flex flex-wrap items-center justify-between gap-4 p-6">
           <div className="max-w-xl">
+            <p className="font-medium">Clear synced data</p>
+            <p className="mt-1 text-sm leading-relaxed text-slate">
+              Publishes deletes for every current row. Devices remove local copies when they sync; with server-wins, stale offline edits are rejected. Project settings and keys stay.
+            </p>
+          </div>
+          <Button variant="danger-outline" icon="trash" onClick={() => setConfirm("clear")} disabled={readOnly || clear.isPending} loading={clear.isPending}>
+            Clear synced data
+          </Button>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-4 p-6">
+          <div className="max-w-xl">
             <p className="font-medium">Delete this project</p>
             <p className="mt-1 text-sm leading-relaxed text-slate">
               Permanently erases everything devices synced to the database, along with the project’s keys, rules and usage history. The activity log is kept.
@@ -242,6 +254,25 @@ function DangerZone({ project, readOnly }: { project: ProjectDetail; readOnly: b
         onConfirm={async () => {
           await patch.mutateAsync({ status: "suspended" });
           toast("Project suspended.");
+        }}
+      />
+      <ConfirmDialog
+        open={confirm === "clear"}
+        onClose={() => setConfirm(null)}
+        title="Clear synced data?"
+        confirmLabel="Clear data"
+        phrase={project.id}
+        body={
+          <>
+            <p>
+              Hecate will publish a delete for each current row in <Mono>{project.id}</Mono>. Devices that are offline will remove their copies the next time they sync.
+            </p>
+            <p className="mt-2">This keeps the project, its rules, keys, and sync history. It does not clear a separate app database directly.</p>
+          </>
+        }
+        onConfirm={async () => {
+          const result = await clear.mutateAsync();
+          toast(result.cleared === 0 ? "There were no synced rows to clear." : `Cleared ${result.cleared} synced row${result.cleared === 1 ? "" : "s"}. Devices will remove them when they sync.`);
         }}
       />
       <ConfirmDialog

@@ -44,7 +44,7 @@ export function Mark({
       initial="initial"
       animate={shouldAnimate ? "animate" : "initial"}
     >
-      <rect width="64" height="64" rx="17" fill="#1c1b1c" />
+      <rect width="64" height="64" rx="17" fill="var(--ink)" />
       <motion.path
         d="M18 25c3.5-6.4 8.5-9.5 14-9.5S42.5 18.6 46 25"
         fill="none"
@@ -65,7 +65,7 @@ export function Mark({
       <motion.path
         d="M46 39c-3.5 6.4-8.5 9.5-14 9.5S21.5 45.4 18 39"
         fill="none"
-        stroke="#f4f3f0"
+        stroke="var(--paper)"
         strokeWidth="4"
         strokeLinecap="round"
         variants={returnVariants}
@@ -73,13 +73,13 @@ export function Mark({
       <motion.path
         d="m24.5 40.5-6.5-2-2 6.5"
         fill="none"
-        stroke="#f4f3f0"
+        stroke="var(--paper)"
         strokeWidth="4"
         strokeLinecap="round"
         strokeLinejoin="round"
         variants={returnVariants}
       />
-      <circle cx="32" cy="32" r="4" fill="#f4f3f0" />
+      <circle cx="32" cy="32" r="4" fill="var(--paper)" />
     </motion.svg>
   );
 }

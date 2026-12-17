@@ -193,16 +193,16 @@ export function LandingPage() {
             ))}
           </nav>
           <div className="hidden items-center gap-2 lg:flex">
-            <Link href="/register" className="rounded-full border border-ink/15 px-4 py-2 text-sm transition duration-300 ease-out hover:border-ink hover:bg-ink hover:text-paper">
+            <Link href="/register" className="rounded-md border border-ink/15 px-4 py-2 text-sm transition duration-300 ease-out hover:border-ink hover:bg-ink hover:text-paper">
               Get started
             </Link>
-            <Link href="/login" className="rounded-full bg-rust px-4 py-2 text-sm text-paper transition duration-300 ease-out hover:bg-bark">
+            <Link href="/login" className="rounded-md bg-rust px-4 py-2 text-sm text-[#f4f3f0] transition duration-300 ease-out hover:bg-bark">
               Sign in
             </Link>
           </div>
           <button
             type="button"
-            className="rounded-full border border-ink/15 px-3 py-2 text-sm lg:hidden"
+            className="rounded-md border border-ink/15 px-3 py-2 text-sm lg:hidden"
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
           >
@@ -223,7 +223,7 @@ export function LandingPage() {
                     {item.label}
                   </a>
                 ))}
-                <a href="#mvp" onClick={() => setOpen(false)} className="text-rust">
+                <a href="#mvp" onClick={() => setOpen(false)} className="text-rust-light">
                   See the MVP
                 </a>
               </div>
@@ -235,7 +235,7 @@ export function LandingPage() {
       <main id="top">
         <section className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-8 pt-12 lg:grid-cols-[minmax(0,0.86fr)_minmax(0,1.14fr)] lg:pt-16">
           <motion.div style={{ y: heroShift }} className="relative z-10 max-w-xl">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-ink/10 bg-paper/80 px-3 py-1 text-[11px] tracking-[0.16em] text-bark uppercase">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-sm border border-ink/10 bg-paper/80 px-3 py-1 text-[11px] tracking-[0.16em] text-rust-light uppercase">
               <span className="h-1.5 w-1.5 rounded-full bg-rust" />
               Synchronization infrastructure
             </div>
@@ -249,10 +249,10 @@ export function LandingPage() {
               retries, checkpoints, and conflict handling live in the platform — not in every app you ship.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/(auth)/login" className="rounded-full bg-rust px-5 py-3 text-sm text-paper transition duration-300 ease-out hover:bg-bark">
+              <Link href="/(auth)/login" className="rounded-md bg-rust px-5 py-3 text-sm text-[#f4f3f0] transition duration-300 ease-out hover:bg-bark">
                 Start building
               </Link>
-              <Link href="#architecture" className="rounded-full border border-ink bg-paper/70 px-5 py-3 text-sm transition duration-300 ease-out hover:bg-ink hover:text-paper">
+              <Link href="#architecture" className="rounded-md border border-ink bg-paper/70 px-5 py-3 text-sm transition duration-300 ease-out hover:bg-ink hover:text-paper">
                 Explore the stack
               </Link>
             </div>
@@ -277,9 +277,9 @@ export function LandingPage() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.35 }}
-                  className="pointer-events-auto rounded-2xl border border-ink/10 bg-paper/90 px-4 py-3 shadow-[0_12px_40px_rgba(28,27,28,0.06)] backdrop-blur"
+                  className="pointer-events-auto rounded-lg border border-ink/10 bg-paper/90 px-4 py-3 shadow-[0_12px_40px_rgba(9,11,13,0.24)] backdrop-blur"
                 >
-                  <div className="flex items-center gap-2 text-[11px] tracking-[0.14em] text-rust uppercase">
+                  <div className="flex items-center gap-2 text-[11px] tracking-[0.14em] text-rust-light uppercase">
                     <span className="relative flex h-1.5 w-1.5">
                       <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rust opacity-60" />
                       <span className="relative h-1.5 w-1.5 rounded-full bg-rust" />
@@ -325,9 +325,9 @@ export function LandingPage() {
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ delay: index * 0.05 }}
                 whileHover={reduce ? undefined : { y: -6 }}
-                className="group cursor-pointer rounded-3xl border border-ink/10 bg-paper/80 p-5 transition-all duration-300 ease-out hover:border-ink hover:bg-ink hover:text-paper hover:shadow-2xl hover:shadow-ink/20"
+                className="group cursor-pointer rounded-xl border border-ink/10 bg-paper/80 p-5 transition-all duration-300 ease-out hover:border-ink hover:bg-ink hover:text-paper hover:shadow-2xl hover:shadow-ink/20"
               >
-                <p className="font-mono text-[11px] text-rust transition-colors duration-300 group-hover:text-mist">0{index + 1}</p>
+                <p className="font-mono text-[11px] text-rust-light transition-colors duration-300 group-hover:text-mist">0{index + 1}</p>
                 <h3 className="mt-3 font-serif text-2xl text-ink transition-colors duration-300 group-hover:text-paper">{title}</h3>
                 <p className="mt-2 text-sm leading-6 text-slate transition-colors duration-300 group-hover:text-line">{body}</p>
               </motion.article>
@@ -347,27 +347,27 @@ export function LandingPage() {
               viewport={{ once: true }}
               variants={fade}
               whileHover={reduce ? undefined : { y: -6 }}
-              className="rounded-[28px] border border-ink bg-ink p-7 text-paper transition-all duration-300 ease-out hover:border-rust/40 hover:shadow-2xl hover:shadow-ink/25 lg:col-span-3"
+              className="rounded-xl border border-ink bg-ink p-7 text-paper transition-all duration-300 ease-out hover:border-rust/40 hover:shadow-2xl hover:shadow-ink/25 lg:col-span-3"
             >
               <div className="flex items-center justify-between gap-3">
-                <p className="text-[11px] tracking-[0.16em] text-[#e7b5a2] uppercase">Capability A · Primary</p>
-                <span className="rounded-full bg-rust px-3 py-1 text-[11px] tracking-wide uppercase">MVP</span>
+                <p className="text-[11px] tracking-[0.16em] text-rust-light uppercase">Capability A · Primary</p>
+                <span className="rounded-sm bg-rust px-3 py-1 text-[11px] tracking-wide uppercase">MVP</span>
               </div>
               <h3 className="mt-4 font-serif text-4xl leading-none">Hecate Local Sync</h3>
-              <p className="mt-4 max-w-lg text-sm leading-6 text-[#bcbcc3]">
+              <p className="mt-4 max-w-lg text-sm leading-6 text-paper/70">
                 SQLite on the device, PostgreSQL at the center, a TypeScript SDK in between. HTTP carries batches.
                 WebSockets say when the server has something new.
               </p>
               <LocalSyncStreamSVG />
               <ul className="mt-6 grid gap-2 sm:grid-cols-2">
                 {localFeatures.map((feature) => (
-                  <li key={feature} className="flex gap-2 text-sm text-[#edeeef]">
+                  <li key={feature} className="flex gap-2 text-sm text-paper/90">
                     <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-rust" />
                     {feature}
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 font-mono text-[11px] tracking-wide text-[#bcbcc3] uppercase">
+              <p className="mt-6 font-mono text-[11px] tracking-wide text-paper/70 uppercase">
                 React Native / Expo · JSON protocol · Device auth
               </p>
             </motion.article>
@@ -378,9 +378,9 @@ export function LandingPage() {
               viewport={{ once: true }}
               variants={fade}
               whileHover={reduce ? undefined : { y: -6 }}
-              className="group rounded-[28px] border border-ink/10 bg-paper/80 p-7 transition-all duration-300 ease-out hover:border-ink hover:bg-ink hover:text-paper hover:shadow-2xl hover:shadow-ink/25 lg:col-span-2"
+              className="group rounded-xl border border-ink/10 bg-paper/80 p-7 transition-all duration-300 ease-out hover:border-ink hover:bg-ink hover:text-paper hover:shadow-2xl hover:shadow-ink/25 lg:col-span-2"
             >
-              <p className="text-[11px] tracking-[0.16em] text-bark uppercase transition-colors duration-300 group-hover:text-mist">Capability B · Next</p>
+              <p className="text-[11px] tracking-[0.16em] text-rust-light uppercase transition-colors duration-300 group-hover:text-mist">Capability B · Next</p>
               <h3 className="mt-4 font-serif text-4xl leading-none text-ink transition-colors duration-300 group-hover:text-paper">Database Sync</h3>
               <p className="mt-4 text-sm leading-6 text-slate transition-colors duration-300 group-hover:text-line">
                 Independent PostgreSQL databases, captured with logical replication and applied one way. Bidirectional
@@ -398,7 +398,7 @@ export function LandingPage() {
           </div>
         </section>
 
-        <section id="architecture" className="border-y border-ink/10 bg-[#efeeeb]">
+        <section id="architecture" className="border-y border-ink/10 bg-mist/35">
           <div className="mx-auto max-w-6xl px-5 py-24">
             <SectionIntro
               kicker="Architecture"
@@ -430,7 +430,7 @@ export function LandingPage() {
                     variants={fade}
                     transition={{ delay: (index % 4) * 0.04 }}
                     whileHover={reduce ? undefined : { y: -5 }}
-                    className="group cursor-pointer rounded-2xl border border-ink/10 bg-paper p-4 transition-all duration-300 ease-out hover:border-ink hover:bg-ink hover:text-paper hover:shadow-xl hover:shadow-ink/15"
+                    className="group cursor-pointer rounded-lg border border-ink/10 bg-paper p-4 transition-all duration-300 ease-out hover:border-ink hover:bg-ink hover:text-paper hover:shadow-xl hover:shadow-ink/15"
                   >
                     <p className="font-mono text-[11px] text-slate transition-colors duration-300 group-hover:text-mist">0{index + 1}</p>
                     <h4 className="mt-2 font-medium text-ink transition-colors duration-300 group-hover:text-paper">{title}</h4>
@@ -448,7 +448,7 @@ export function LandingPage() {
             title="Reliability you can state out loud."
             body="These are the constraints the engine is built around. They are also the ones a demo has to survive."
           />
-          <div className="mt-12 grid gap-px overflow-hidden rounded-[28px] border border-ink/10 bg-ink/10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-px overflow-hidden rounded-xl border border-ink/10 bg-ink/10 sm:grid-cols-2 lg:grid-cols-3">
             {guarantees.map((item) => (
               <motion.article
                 key={item.n}
@@ -456,7 +456,7 @@ export function LandingPage() {
                 transition={{ duration: 0.2, ease: "easeOut" }}
                 className="group relative bg-paper p-6 transition-all duration-300 ease-out hover:bg-ink hover:text-paper hover:shadow-2xl hover:shadow-ink/20"
               >
-                <p className="font-serif text-3xl text-rust transition-colors duration-300 group-hover:text-mist">{item.n}</p>
+                <p className="font-serif text-3xl text-rust-light transition-colors duration-300 group-hover:text-mist">{item.n}</p>
                 <h3 className="mt-3 text-lg font-medium text-ink transition-colors duration-300 group-hover:text-paper">{item.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-slate transition-colors duration-300 group-hover:text-line">{item.body}</p>
               </motion.article>
@@ -476,7 +476,7 @@ export function LandingPage() {
                 key={category.title}
                 whileHover={reduce ? undefined : { y: -6 }}
                 transition={{ duration: 0.25, ease: "easeOut" }}
-                className="group rounded-[28px] border border-ink/10 bg-paper/75 p-6 transition-all duration-300 ease-out hover:border-ink hover:bg-ink hover:text-paper hover:shadow-2xl hover:shadow-ink/20"
+                className="group rounded-xl border border-ink/10 bg-paper/75 p-6 transition-all duration-300 ease-out hover:border-ink hover:bg-ink hover:text-paper hover:shadow-2xl hover:shadow-ink/20"
               >
                 <h3 className="font-serif text-3xl text-ink transition-colors duration-300 group-hover:text-paper">{category.title}</h3>
                 <dl className="mt-5 divide-y divide-ink/10 transition-colors duration-300 group-hover:divide-paper/10">
@@ -507,12 +507,12 @@ export function LandingPage() {
                   key={n}
                   whileHover={reduce ? undefined : { y: -4, scale: 1.01 }}
                   transition={{ duration: 0.2, ease: "easeOut" }}
-                  className="group flex gap-4 rounded-2xl border border-ink/10 bg-paper/70 p-4 transition-all duration-300 ease-out hover:border-ink hover:bg-ink hover:text-paper hover:shadow-xl hover:shadow-ink/15"
+                  className="group flex gap-4 rounded-lg border border-ink/10 bg-paper/70 p-4 transition-all duration-300 ease-out hover:border-ink hover:bg-ink hover:text-paper hover:shadow-xl hover:shadow-ink/15"
                 >
                   <span
                     className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-mono text-sm transition-all duration-300 ${
                       n === "7"
-                        ? "bg-paper text-bark ring-1 ring-rust group-hover:bg-rust group-hover:text-paper group-hover:ring-rust"
+                        ? "bg-paper text-rust-light ring-1 ring-rust group-hover:bg-rust group-hover:text-[#f4f3f0] group-hover:ring-rust"
                         : "bg-ink text-paper group-hover:bg-paper group-hover:text-ink"
                     }`}
                   >
@@ -531,7 +531,7 @@ export function LandingPage() {
         <section id="mvp" className="blueprint-dark text-paper">
           <div className="mx-auto max-w-6xl px-5 py-24">
             <p className="text-[11px] tracking-[0.18em] text-[#e7b5a2] uppercase">MVP demonstration</p>
-            <h2 className="mt-3 max-w-3xl font-serif text-4xl leading-[1.05] sm:text-5xl">
+            <h2 className="mt-3 text-white max-w-3xl font-serif text-4xl leading-[1.05] sm:text-5xl">
               Ten steps. Offline, restart, conflict, partition — then a clean resume.
             </h2>
             <ol className="mt-12 grid gap-4 sm:grid-cols-2">
@@ -544,7 +544,7 @@ export function LandingPage() {
                   variants={fade}
                   whileHover={reduce ? undefined : { y: -4 }}
                   transition={{ duration: 0.2, ease: "easeOut" }}
-                  className="group relative overflow-hidden rounded-2xl border border-line/20 bg-ink/60 p-5 transition-all duration-300 ease-out hover:border-line/40 hover:bg-ink hover:shadow-2xl hover:shadow-ink/50"
+                  className="group relative overflow-hidden rounded-lg border border-line/20 bg-ink/60 p-5 transition-all duration-300 ease-out hover:border-line/40 hover:bg-ink hover:shadow-2xl hover:shadow-ink/50"
                 >
                   <div className="absolute inset-x-0 top-0 h-[2px] overflow-hidden" aria-hidden>
                     <svg className="h-full w-full" preserveAspectRatio="none">
@@ -571,7 +571,7 @@ export function LandingPage() {
         </section>
 
         <section id="faq" className="mx-auto max-w-3xl px-5 py-24">
-          <SectionIntro kicker="Questions" title="The decisions that usually get buried in a README." />
+          <SectionIntro kicker="Questions" title="The decisions that usually get buried elsewhere." />
           <div className="mt-10 divide-y divide-ink/10 border-y border-ink/10">
             {faqs.map((item, index) => {
               const expanded = faq === index;
@@ -584,7 +584,7 @@ export function LandingPage() {
                     onClick={() => setFaq(expanded ? null : index)}
                   >
                     <span className="font-serif text-2xl leading-tight">{item.q}</span>
-                    <span className="mt-1 font-mono text-sm text-rust">{expanded ? "–" : "+"}</span>
+                    <span className="mt-1 font-mono text-sm text-rust-light">{expanded ? "–" : "+"}</span>
                   </button>
                   <AnimatePresence initial={false}>
                     {expanded && (
@@ -609,15 +609,15 @@ export function LandingPage() {
             <div className="pointer-events-none absolute -right-6 -bottom-10 opacity-20">
               <Mark className="h-48 w-48" animated interactive={false} />
             </div>
-            <p className="text-[11px] tracking-[0.18em] text-bark uppercase">Self-hosted MVP</p>
+            <p className="text-[11px] tracking-[0.18em] text-rust-light uppercase">Self-hosted MVP</p>
             <h2 className="mt-3 max-w-2xl font-serif text-4xl leading-[1.05] sm:text-6xl">
               Put sync in the infrastructure. Leave the product code to the product.
             </h2>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#capabilities" className="rounded-full bg-rust px-5 py-3 text-sm text-paper transition duration-300 ease-out hover:bg-bark">
+              <a href="#capabilities" className="rounded-md bg-rust px-5 py-3 text-sm text-[#f4f3f0] transition duration-300 ease-out hover:bg-bark">
                 Read Local Sync
               </a>
-              <a href="#architecture" className="rounded-full border border-ink px-5 py-3 text-sm transition duration-300 ease-out hover:bg-ink hover:text-paper">
+              <a href="#architecture" className="rounded-md border border-ink px-5 py-3 text-sm transition duration-300 ease-out hover:bg-ink hover:text-paper">
                 Inspect the runtime
               </a>
             </div>
@@ -653,7 +653,7 @@ export function LandingPage() {
 function SectionIntro({ kicker, title, body }: { kicker: string; title: string; body?: string }) {
   return (
     <motion.div initial="hidden" whileInView="show" viewport={{ once: true, margin: "-80px" }} variants={fade} className="max-w-3xl">
-      <p className="text-[11px] tracking-[0.18em] text-bark uppercase">{kicker}</p>
+      <p className="text-[11px] tracking-[0.18em] text-rust-light uppercase">{kicker}</p>
       <h2 className="mt-3 font-serif text-4xl leading-[1.05] tracking-tight sm:text-5xl">{title}</h2>
       {body ? <p className="mt-4 text-[15px] leading-7 text-slate">{body}</p> : null}
     </motion.div>
@@ -667,11 +667,11 @@ function FlowCard({ label, steps, note }: { label: string; steps: string[]; note
     <motion.article
       whileHover={reduce ? undefined : { y: -6 }}
       transition={{ duration: 0.25, ease: "easeOut" }}
-      className="group/card rounded-[28px] border border-ink/10 bg-paper p-6 transition-all duration-300 ease-out hover:border-ink hover:bg-ink hover:text-paper hover:shadow-2xl hover:shadow-ink/25"
+      className="group/card rounded-xl border border-ink/10 bg-paper p-6 transition-all duration-300 ease-out hover:border-ink hover:bg-ink hover:text-paper hover:shadow-2xl hover:shadow-ink/25"
     >
       <div className="flex items-center justify-between">
         <h3 className="font-serif text-3xl text-ink transition-colors duration-300 group-hover/card:text-paper">{label}</h3>
-        <span className="flex items-center gap-1.5 font-mono text-[11px] text-rust uppercase tracking-wider transition-colors duration-300 group-hover/card:text-mist">
+        <span className="flex items-center gap-1.5 font-mono text-[11px] text-rust-light uppercase tracking-wider transition-colors duration-300 group-hover/card:text-mist">
           <span className="h-1.5 w-1.5 rounded-full bg-rust" />
           Pipeline
         </span>
@@ -685,7 +685,7 @@ function FlowCard({ label, steps, note }: { label: string; steps: string[]; note
               y1="0"
               x2="1"
               y2="100%"
-              stroke="#1c1b1c"
+              stroke="#11151a"
               strokeWidth="1.5"
               strokeOpacity="0.12"
               strokeDasharray="3 4"
@@ -720,10 +720,10 @@ function FlowCard({ label, steps, note }: { label: string; steps: string[]; note
         <ol className="relative space-y-3 pl-0">
           {steps.map((step, index) => (
             <li key={step} className="group/step relative flex items-center gap-3">
-              <span className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink/20 bg-paper font-mono text-[11px] text-ink transition-all duration-300 group-hover/card:bg-ink group-hover/card:border-paper/20 group-hover/card:text-paper group-hover/step:border-rust group-hover/step:text-rust shadow-xs">
+              <span className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink/20 bg-paper font-mono text-[11px] text-ink transition-all duration-300 group-hover/card:bg-ink group-hover/card:border-paper/20 group-hover/card:text-paper group-hover/step:border-rust group-hover/step:text-rust-light shadow-xs">
                 {index + 1}
               </span>
-              <span className="flex-1 rounded-full border border-ink/10 bg-[#f7f6f3] px-4 py-2 text-sm text-ink transition-all duration-300 group-hover/card:bg-paper/10 group-hover/card:border-paper/15 group-hover/card:text-mist group-hover/step:border-rust/40">
+              <span className="flex-1 rounded-md border border-ink/10 bg-paper px-4 py-2 text-sm text-ink transition-all duration-300 group-hover/card:bg-paper/10 group-hover/card:border-paper/15 group-hover/card:text-mist group-hover/step:border-rust/40">
                 {step}
               </span>
               {index < steps.length - 1 ? <span className="sr-only">then</span> : null}
@@ -740,7 +740,7 @@ function LocalSyncStreamSVG() {
   const reduce = useReducedMotion();
 
   return (
-    <div className="my-6 rounded-2xl border border-white/10 bg-white/5 p-4" aria-hidden>
+    <div className="my-6 rounded-lg border border-white/10 bg-white/5 p-4" aria-hidden>
       <div className="mb-2 flex items-center justify-between font-mono text-[11px] tracking-wider text-[#e7b5a2] uppercase">
         <span>Dual-channel transport</span>
         <span className="flex items-center gap-1.5">
@@ -770,7 +770,7 @@ function LocalSyncStreamSVG() {
           <path
             d="M 96 28 L 226 28 M 334 28 L 454 28"
             fill="none"
-            stroke="#f4f3f0"
+            stroke="#eef2f5"
             strokeWidth="2.2"
             strokeLinecap="round"
             className="stroke-packet-travel"
@@ -781,7 +781,7 @@ function LocalSyncStreamSVG() {
         <path
           d="M 454 62 L 334 62 M 226 62 L 96 62"
           fill="none"
-          stroke="#bcbcc3"
+          stroke="#a8b1bb"
           strokeWidth="1.2"
           strokeDasharray="3 4"
           opacity="0.35"
@@ -808,45 +808,45 @@ function LocalSyncStreamSVG() {
         <text x="394" y="21" textAnchor="middle" fill="#e7b5a2" fontSize="9" fontFamily="var(--font-geist-mono), monospace">
           pg apply →
         </text>
-        <text x="394" y="75" textAnchor="middle" fill="#bcbcc3" fontSize="9" fontFamily="var(--font-geist-mono), monospace">
+        <text x="394" y="75" textAnchor="middle" fill="#a8b1bb" fontSize="9" fontFamily="var(--font-geist-mono), monospace">
           ← change notify
         </text>
-        <text x="161" y="75" textAnchor="middle" fill="#bcbcc3" fontSize="9" fontFamily="var(--font-geist-mono), monospace">
+        <text x="161" y="75" textAnchor="middle" fill="#a8b1bb" fontSize="9" fontFamily="var(--font-geist-mono), monospace">
           ← WebSocket hint
         </text>
 
         {/* Node 1: SQLite on Device */}
         <g transform="translate(14, 14)">
-          <rect width="82" height="62" rx="12" fill="#1c1b1c" stroke="#bcbcc3" strokeWidth="1.2" />
+          <rect width="82" height="62" rx="12" fill="#11151a" stroke="#a8b1bb" strokeWidth="1.2" />
           <circle cx="41" cy="24" r="11" fill="none" stroke="#e7b5a2" strokeWidth="1" strokeDasharray="2 3" className="stroke-flow-sync" />
-          <text x="41" y="44" textAnchor="middle" fill="#f4f3f0" fontSize="10.5" fontFamily="var(--font-geist-sans), sans-serif" fontWeight="600">
+          <text x="41" y="44" textAnchor="middle" fill="#eef2f5" fontSize="10.5" fontFamily="var(--font-inter), sans-serif" fontWeight="600">
             SQLite
           </text>
-          <text x="41" y="56" textAnchor="middle" fill="#bcbcc3" fontSize="8" fontFamily="var(--font-geist-sans), sans-serif">
+          <text x="41" y="56" textAnchor="middle" fill="#a8b1bb" fontSize="8" fontFamily="var(--font-inter), sans-serif">
             Client app
           </text>
         </g>
 
         {/* Node 2: Hecate Server */}
         <g transform="translate(226, 14)">
-          <rect width="108" height="62" rx="12" fill="#1c1b1c" stroke="#a14c32" strokeWidth="1.5" />
+          <rect width="108" height="62" rx="12" fill="#11151a" stroke="#a14c32" strokeWidth="1.5" />
           <path d="M54 18 v12 M48 24 h12" stroke="#a14c32" strokeWidth="1.5" strokeLinecap="round" />
-          <text x="54" y="44" textAnchor="middle" fill="#f4f3f0" fontSize="10.5" fontFamily="var(--font-geist-sans), sans-serif" fontWeight="600">
+          <text x="54" y="44" textAnchor="middle" fill="#eef2f5" fontSize="10.5" fontFamily="var(--font-inter), sans-serif" fontWeight="600">
             Hecate Server
           </text>
-          <text x="54" y="56" textAnchor="middle" fill="#e7b5a2" fontSize="8" fontFamily="var(--font-geist-sans), sans-serif">
+          <text x="54" y="56" textAnchor="middle" fill="#e7b5a2" fontSize="8" fontFamily="var(--font-inter), sans-serif">
             Order & retry
           </text>
         </g>
 
         {/* Node 3: PostgreSQL */}
         <g transform="translate(454, 14)">
-          <rect width="92" height="62" rx="12" fill="#1c1b1c" stroke="#bcbcc3" strokeWidth="1.2" />
+          <rect width="92" height="62" rx="12" fill="#11151a" stroke="#a8b1bb" strokeWidth="1.2" />
           <circle cx="46" cy="24" r="11" fill="none" stroke="#e7b5a2" strokeWidth="1" strokeDasharray="3 4" className="stroke-flow-sync" />
-          <text x="46" y="44" textAnchor="middle" fill="#f4f3f0" fontSize="10.5" fontFamily="var(--font-geist-sans), sans-serif" fontWeight="600">
+          <text x="46" y="44" textAnchor="middle" fill="#eef2f5" fontSize="10.5" fontFamily="var(--font-inter), sans-serif" fontWeight="600">
             PostgreSQL
           </text>
-          <text x="46" y="56" textAnchor="middle" fill="#bcbcc3" fontSize="8" fontFamily="var(--font-geist-sans), sans-serif">
+          <text x="46" y="56" textAnchor="middle" fill="#a8b1bb" fontSize="8" fontFamily="var(--font-inter), sans-serif">
             Central store
           </text>
         </g>

@@ -71,7 +71,7 @@ export function AuthForm({ mode, notice }: { mode: Mode; notice?: string }) {
 
   return (
     <div className="w-full max-w-sm">
-      <p className="font-mono text-[11px] tracking-wide text-rust uppercase">{c.eyebrow}</p>
+      <p className="font-mono text-[11px] tracking-wide text-rust-light uppercase">{c.eyebrow}</p>
       <h1 className="mt-2 font-serif text-4xl tracking-tight">{c.title}</h1>
       <p className="mt-2 text-[15px] text-slate">{c.lead}</p>
 
@@ -117,7 +117,7 @@ export function AuthForm({ mode, notice }: { mode: Mode; notice?: string }) {
 
       <p className="mt-6 text-sm text-slate">
         {c.alt[0]}{" "}
-        <Link href={c.alt[2]} className="font-medium text-ink underline decoration-rust underline-offset-4 hover:text-rust">
+        <Link href={c.alt[2]} className="font-medium text-ink underline decoration-rust underline-offset-4 hover:text-rust-light">
           {c.alt[1]}
         </Link>
       </p>

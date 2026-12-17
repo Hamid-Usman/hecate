@@ -6,7 +6,7 @@ type Variant = "primary" | "secondary" | "ghost" | "danger" | "danger-outline";
 type Size = "sm" | "md";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-rust text-paper hover:bg-bark",
+  primary: "bg-rust text-[#f4f3f0] hover:bg-bark",
   secondary: "border border-ink/15 text-ink hover:border-ink hover:bg-ink hover:text-paper",
   ghost: "text-slate hover:bg-ink/5 hover:text-ink",
   danger: "bg-bad text-paper hover:bg-bad/85",
@@ -15,7 +15,7 @@ const variants: Record<Variant, string> = {
 const sizes: Record<Size, string> = { sm: "h-8 gap-1.5 px-3 text-[13px]", md: "h-10 gap-2 px-4 text-sm" };
 
 export function buttonClass(variant: Variant = "primary", size: Size = "md", extra = "") {
-  return `inline-flex shrink-0 items-center justify-center rounded-full font-medium whitespace-nowrap transition duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust disabled:pointer-events-none disabled:opacity-50 ${variants[variant]} ${sizes[size]} ${extra}`;
+  return `inline-flex shrink-0 items-center justify-center rounded-md font-medium whitespace-nowrap transition duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust disabled:pointer-events-none disabled:opacity-50 ${variants[variant]} ${sizes[size]} ${extra}`;
 }
 
 interface Common {
